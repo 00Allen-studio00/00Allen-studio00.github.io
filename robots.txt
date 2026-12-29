@@ -1,0 +1,8 @@
+# robots.txt — 앨런스튜디오 (Allen Studio)
+# 검색엔진 크롤링 기본 설정
+
+User-agent: *
+Allow: /
+Disallow: /DEPLOY_GUIDE.md
+
+Sitemap: https://00allen-studio00.github.io/sitemap.xml
