@@ -1222,6 +1222,8 @@ ol {
   color: var(--gold-deep);
   font-size: 0.74rem;
   padding-top: 1px;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .doc-toc a:hover {
   background: var(--bg-soft);
