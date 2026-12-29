@@ -1,6 +1,6 @@
 /* =========================================================
    Allen Studio — assets/js/main.js
-   - KO / EN language toggle (persisted in localStorage)
+   - KO / EN language toggle (English default; KO only via ?lang=ko or the KO button, persisted in localStorage)
    - Scroll reveal animations
    - Sticky header state
    - Copy email address
@@ -9,7 +9,8 @@
   'use strict';
 
   var STORAGE_KEY = 'allen-studio-lang';
-  var currentLang = 'ko';
+  var currentLang = 'en';
+  var DEFAULT_LANG = 'en';
 
   /* ---------- Language ---------- */
   function readStoredLang() {
@@ -88,14 +89,14 @@
       });
     }
 
-    // Optional ?lang=en override (useful for sharing links)
+    // Optional ?lang=en|ko override (useful for sharing links). Default is English (en).
     var query = '';
     try {
       query = new URLSearchParams(window.location.search).get('lang') || '';
     } catch (e) {
       query = '';
     }
-    var initial = query === 'en' || query === 'ko' ? query : readStoredLang() || 'ko';
+    var initial = query === 'en' || query === 'ko' ? query : readStoredLang() || DEFAULT_LANG;
     applyLang(initial);
   }
 
